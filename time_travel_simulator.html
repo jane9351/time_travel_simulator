@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>時間膨脹｜互動式太空旅行實驗室</title>
+<style>
+:root{--bg:#050b1b;--panel:rgba(13,25,53,.82);--line:rgba(160,190,255,.18);--cyan:#78e7ff;--purple:#b7a0ff;--muted:#aab8d6;--white:#f4f7ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--white);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:radial-gradient(ellipse at 70% 5%,#1b2c60 0,#0b1530 35%,#050b1b 75%);min-height:100vh;overflow-x:hidden}
+.stars,.stars:before,.stars:after{position:fixed;inset:0;content:"";pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 65% 25%,#b9dfff 50%,transparent 60%),radial-gradient(1.5px 1.5px at 82% 72%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 34% 83%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 92% 12%,#b9dfff 50%,transparent 60%);background-size:370px 290px;animation:drift 65s linear infinite;opacity:.65}
+.stars:before{transform:scale(1.5);animation-duration:100s;opacity:.35}.stars:after{transform:scale(2);animation-duration:140s;opacity:.2}
+@keyframes drift{to{transform:translate3d(-90px,70px,0)}}
+header{max-width:1120px;margin:auto;padding:34px 22px 12px}
+.eyebrow{color:var(--cyan);letter-spacing:.2em;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;margin:12px 0}
+.subtitle{color:var(--muted);max-width:650px;line-height:1.7}
+main{max-width:1120px;margin:0 auto;padding:18px 22px 60px;position:relative}
+.hero{height:270px;border:1px solid var(--line);border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(11,25,55,.8),rgba(24,37,78,.42));box-shadow:0 20px 60px #0005}
+.planet{position:absolute;width:175px;height:175px;border-radius:50%;right:9%;top:42px;background:radial-gradient(circle at 32% 28%,#c9c4ff,#6668bd 35%,#292c68 68%,#101637 100%);box-shadow:0 0 50px #8d8cff55, inset -20px -12px 30px #080d2a}
+.planet:after{content:"";position:absolute;width:235px;height:48px;border:8px solid #b7a0ff88;border-left-color:#b7a0ff22;border-right-color:#b7a0ffbb;border-radius:50%;left:-30px;top:65px;transform:rotate(-18deg)}
+.ship-wrap{position:absolute;left:12%;top:105px;animation:float 4s ease-in-out infinite}
+.ship{width:170px;height:54px;position:relative;transform:rotate(-7deg);filter:drop-shadow(0 0 13px #69dfff66)}
+.hull{position:absolute;left:20px;top:8px;width:125px;height:38px;background:linear-gradient(180deg,#f4fbff,#8ba8c8 52%,#50617f);clip-path:polygon(0 50%,20% 8%,78% 8%,100% 50%,78% 92%,20% 92%);border-radius:30px}
+.window{position:absolute;z-index:2;left:77px;top:16px;width:25px;height:18px;border-radius:50%;background:linear-gradient(135deg,#b7f6ff,#4567a4);border:2px solid #e9faff}
+.fin{position:absolute;z-index:1;left:48px;top:0;width:38px;height:18px;background:#7189ac;clip-path:polygon(0 100%,35% 0,100% 100%)}
+.fin.bottom{top:35px;transform:rotate(180deg)}
+.flame{position:absolute;left:0;top:17px;width:42px;height:20px;background:linear-gradient(90deg,transparent,#ffb35c,#77eaff);clip-path:polygon(100% 0,100% 100%,0 50%);animation:flame .22s alternate infinite}
+@keyframes flame{to{transform:scaleX(.7);opacity:.7}}@keyframes float{50%{transform:translateY(-13px) rotate(2deg)}}
+.hero-label{position:absolute;left:28px;bottom:24px;color:#c6d5f5;font-size:.9rem;letter-spacing:.08em}
+.layout{display:grid;grid-template-columns: .92fr 1.08fr;gap:18px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(12px)}
+h2{font-size:1.15rem;margin:0 0 18px}
+label{display:block;color:#d8e4ff;font-size:.92rem;margin:18px 0 8px}
+input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}
+input[type=number]{width:100%;background:#09152e;color:white;border:1px solid #40547b;border-radius:10px;padding:11px;font-size:1rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.value{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums}
+.small{font-size:.8rem;color:var(--muted);line-height:1.6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:16px;border-radius:14px;background:#0a1732;border:1px solid var(--line)}
+.stat span{display:block;color:var(--muted);font-size:.8rem;margin-bottom:8px}
+.stat strong{font-size:1.55rem;color:var(--white);font-variant-numeric:tabular-nums}
+.stat em{font-style:normal;color:var(--cyan);font-size:.8rem}
+.bar-group{margin-top:22px}
+.bar-label{display:flex;justify-content:space-between;font-size:.88rem;margin:12px 0 7px}
+.track{height:13px;background:#263653;border-radius:20px;overflow:hidden}
+.fill{height:100%;border-radius:20px;transition:width .35s ease}
+.earth-fill{background:linear-gradient(90deg,#69c8ff,#9aabff)}.ship-fill{background:linear-gradient(90deg,#8b7bff,#73e8e8)}
+.explain{margin-top:18px;padding:14px 16px;border-left:3px solid var(--purple);background:#151d3c;border-radius:0 12px 12px 0;color:#d2dcf5;line-height:1.65;font-size:.9rem}
+.clock-card{margin-top:18px}
+.clock-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.clock-box{background:#09152e;border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
+.clock-box h3{font-size:.92rem;margin:0 0 10px}
+.clock{height:150px;position:relative;overflow:hidden;background:linear-gradient(180deg,#101f40,#081329);border-radius:10px}
+.mirror{position:absolute;left:50%;transform:translateX(-50%);width:62px;height:7px;border-radius:5px;background:linear-gradient(90deg,#607eac,#d9f7ff,#607eac);box-shadow:0 0 12px #9beaff77}
+.mirror.top{top:24px}.mirror.bottom{bottom:24px}
+.beam{position:absolute;left:50%;top:33px;bottom:33px;width:2px;background:repeating-linear-gradient(to bottom,#7deaff 0 5px,transparent 5px 10px);transform:translateX(-50%)}
+.pulse{position:absolute;left:50%;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px #65dfff;transform:translateX(-50%);animation:updown 1.7s ease-in-out infinite alternate}
+@keyframes updown{from{top:31px}to{top:105px}}
+.diagonal{position:absolute;left:50%;top:30px;width:2px;height:88px;background:repeating-linear-gradient(to bottom,#ffcf7b 0 5px,transparent 5px 10px);transform:translateX(-50%) rotate(28deg);transform-origin:top}
+.moving-clock .pulse{animation:diagonalPulse 2.4s linear infinite}
+@keyframes diagonalPulse{0%{top:30px;left:50%}50%{top:70px;left:61%}100%{top:115px;left:50%}}
+.caption{font-size:.78rem;color:var(--muted);line-height:1.55;margin:10px 0 0}
+.footer-note{margin-top:20px;color:#8999bc;font-size:.78rem;line-height:1.6}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{height:230px}.planet{width:125px;height:125px;right:7%;top:45px}.planet:after{width:175px;height:35px;top:47px;left:-25px}.ship-wrap{left:4%;top:100px;transform:scale(.82);transform-origin:left center}.clock-grid{grid-template-columns:1fr 1fr}.card{padding:18px}}
+@media(max-width:420px){.clock-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+  <div class="eyebrow">RELATIVITY LAB · 01</div>
+  <h1>如果搭乘接近光速的太空船，<br>時間會變慢嗎？</h1>
+  <p class="subtitle">調整太空船速度，觀察地球與太空船上的時鐘如何產生差異。這就是狹義相對論中的「時間膨脹」。</p>
+</header>
+<main>
+  <section class="hero" aria-label="太空船飛越星空的動畫場景">
+    <div class="ship-wrap"><div class="ship"><div class="flame"></div><div class="fin"></div><div class="fin bottom"></div><div class="hull"></div><div class="window"></div></div></div>
+    <div class="planet"></div>
+    <div class="hero-label">MISSION: TIME DILATION　/　探索時間的差異</div>
+  </section>
+  <section class="layout">
+    <div class="card">
+      <h2>01　設定太空旅行</h2>
+      <div class="row"><label for="speed" style="margin:0">太空船速度</label><span class="value" id="speedValue">0.90 c</span></div>
+      <input id="speed" type="range" min="0" max="0.99" step="0.01" value="0.90">
+      <p class="small">c 代表光速。0.90 c 表示太空船速度是光速的 90%。</p>
+      <label for="years">地球經過的時間（年）</label>
+      <input id="years" type="number" min="0" max="100000" step="1" value="10">
+      <label for="age">出發時太空人的年齡（歲）</label>
+      <input id="age" type="number" min="0" max="120" step="1" value="18">
+      <div class="explain" id="speedExplain">太空船速度越接近光速，太空船經歷的時間相對越少。</div>
+    </div>
+    <div class="card">
+      <h2>02　旅程結果</h2>
+      <div class="stats">
+        <div class="stat"><span>地球經過時間</span><strong id="earthTime">10.00</strong><em> 年</em></div>
+        <div class="stat"><span>太空船經過時間</span><strong id="shipTime">4.36</strong><em> 年</em></div>
+        <div class="stat"><span>地球上的年齡</span><strong id="earthAge">28.00</strong><em> 歲</em></div>
+        <div class="stat"><span>太空人的年齡</span><strong id="shipAge">22.36</strong><em> 歲</em></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-label"><span>地球時間</span><b id="earthRatio">100%</b></div>
+        <div class="track"><div class="fill earth-fill" id="earthBar" style="width:100%"></div></div>
+        <div class="bar-label"><span>太空船時間</span><b id="shipRatio">43.6%</b></div>
+        <div class="track"><div class="fill ship-fill" id="shipBar" style="width:43.6%"></div></div>
+      </div>
+      <p class="explain" id="difference">兩地時間相差 5.64 年。太空人回到地球時，會比留在地球的人年輕。</p>
+    </div>
+  </section>
+  <section class="card clock-card">
+    <h2>03　為什麼時間會變慢？光鐘思想實驗</h2>
+    <div class="clock-grid">
+      <div class="clock-box">
+        <h3>太空船內的觀察者</h3>
+        <div class="clock">
+          <div class="mirror top"></div><div class="mirror bottom"></div><div class="beam"></div><div class="pulse"></div>
+        </div>
+        <p class="caption">在太空船自己的參考系中，光脈衝在上下鏡面之間垂直往返。</p>
+      </div>
+      <div class="clock-box">
+        <h3>地球上的觀察者</h3>
+        <div class="clock moving-clock">
+          <div class="mirror top"></div><div class="mirror bottom"></div><div class="diagonal"></div><div class="pulse"></div>
+        </div>
+        <p class="caption">地球觀察者看到太空船正在移動，因此光走過斜向的較長路徑。</p>
+      </div>
+    </div>
+    <p class="explain">光速對所有慣性觀察者都相同。既然地球觀察者看到光走過較長的路徑，光完成一次往返所需的時間就較長；因此，相對於地球，太空船上的時鐘走得比較慢。</p>
+    <p class="footer-note">圖解為原理示意，非按比例。計算採用狹義相對論公式 Δτ = Δt × √(1 − v²/c²)，假設太空船以固定速度移動，未計入加速、減速與折返過程。這代表相對地前往未來，不是回到過去。</p>
+  </section>
+</main>
+<script>
+const speed=document.getElementById('speed'), years=document.getElementById('years'), age=document.getElementById('age');
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2}):'0.00';
+function update(){
+  const v=Math.max(0,Math.min(.99,Number(speed.value)||0));
+  const t=Math.max(0,Math.min(100000,Number(years.value)||0));
+  const a=Math.max(0,Math.min(120,Number(age.value)||0));
+  const factor=Math.sqrt(1-v*v), ship=t*factor, gap=t-ship;
+  document.getElementById('speedValue').textContent=v.toFixed(2)+' c';
+  document.getElementById('earthTime').textContent=fmt(t);
+  document.getElementById('shipTime').textContent=fmt(ship);
+  document.getElementById('earthAge').textContent=fmt(a+t);
+  document.getElementById('shipAge').textContent=fmt(a+ship);
+  document.getElementById('earthRatio').textContent='100%';
+  document.getElementById('shipRatio').textContent=(factor*100).toFixed(1)+'%';
+  document.getElementById('earthBar').style.width='100%';
+  document.getElementById('shipBar').style.width=(factor*100)+'%';
+  document.getElementById('difference').textContent='兩地時間相差 '+fmt(gap)+' 年。'+(v===0?'在速度為 0 時，兩地經過的時間相同。':'太空人回到地球時，會比留在地球的人年輕。');
+  document.getElementById('speedExplain').textContent=v<.3?'目前速度與光速相比仍低，時間差異較不明顯。':v<.8?'速度已相當高，太空船經歷的時間開始明顯少於地球時間。':'速度非常接近光速，時間膨脹效果十分明顯。';
+}
+[speed,years,age].forEach(el=>el.addEventListener('input',update));update();
+</script>
+</body>
+</html>
